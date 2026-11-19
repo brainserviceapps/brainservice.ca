@@ -1,0 +1,147 @@
+[
+  {
+    "slug": "wordhopper",
+    "name": "WordHopper: Bunny Word Puzzle",
+    "category": "games",
+    "logo": "wordhopper.png",
+    "description": "Find hidden words, solve word puzzles, and collect cute bunny outfits.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.wordhopper"
+  },
+  {
+    "slug": "settle-up",
+    "name": "Settle Up! Claim Lawsuit Money",
+    "category": "money",
+    "logo": "settle_up.png",
+    "description": "Find class action settlements, data breach claims, consumer refunds, and other settlement opportunities you may qualify for.",
+    "ios": "https://apps.apple.com/us/app/settle-up-claim-lawsuit-money/id6760604035",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.settleup"
+  },
+  {
+    "slug": "price-cruncher",
+    "name": "Price Cruncher",
+    "category": "money",
+    "logo": "price_cruncher.png",
+    "iconFit": "contain",
+    "description": "Compare prices, calculate unit costs, track price history, manage shopping lists, and find the best deal before you buy.",
+    "ios": "https://apps.apple.com/us/app/price-cruncher-price-compare/id6759057196",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.price.cruncher"
+  },
+  {
+    "slug": "gridlocked-baseball",
+    "name": "Gridlocked: Baseball Trivia",
+    "category": "games",
+    "logo": "gridlocked_baseball.png",
+    "description": "Test your MLB knowledge with daily 3×3 trivia grids featuring players, teams, stats, awards, and historic achievements.",
+    "ios": "https://apps.apple.com/us/app/gridlocked-baseball-trivia/id6760622130",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.gridlocked.baseball"
+  },
+  {
+    "slug": "polyword",
+    "name": "Polyword - Spelling Bee Puzzle",
+    "category": "games",
+    "logo": "polyword.png",
+    "description": "Find words and solve shape-based spelling puzzles across hundreds of handcrafted challenges. Play offline with no account required.",
+    "ios": "https://apps.apple.com/us/app/polyword-spelling-bee-puzzle/id6760574434",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.polyword"
+  },
+  {
+    "slug": "guess-it-up",
+    "name": "Guess It Up! Party Word Game",
+    "category": "games",
+    "logo": "guess_it_up.png",
+    "description": "A fast-paced party guessing game featuring charades, drawing, clues, and plenty of ways to bring friends together.",
+    "ios": "https://apps.apple.com/us/app/guess-it-up-party-word-game/id6760603564",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.guessitup"
+  },
+  {
+    "slug": "gridlocked-basketball",
+    "name": "Gridlocked: Basketball Trivia",
+    "category": "games",
+    "logo": "gridlocked_basketball.png",
+    "description": "Challenge your basketball knowledge with daily trivia grids covering players, teams, statistics, awards, and achievements.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.gridlocked.basketball"
+  },
+  {
+    "slug": "gridlocked-football",
+    "name": "Gridlocked: Football Trivia",
+    "category": "games",
+    "logo": "gridlocked_football.png",
+    "description": "Put your NFL knowledge to the test with daily trivia grids covering players, teams, statistics, awards, and accomplishments.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.gridlocked.football"
+  },
+  {
+    "slug": "gridlocked-hockey",
+    "name": "Gridlocked: Hockey Trivia",
+    "category": "games",
+    "logo": "gridlocked_hockey.png",
+    "description": "Test your hockey knowledge with challenging daily grids featuring players, teams, statistics, awards, and historic achievements.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.gridlocked.hockey"
+  },
+  {
+    "slug": "level-up-math",
+    "name": "Level Up Math",
+    "category": "family",
+    "logo": "level_up_math.png",
+    "description": "Build math skills with quick, engaging flash cards and quizzes designed for Grades 1–8.",
+    "ios": "https://apps.apple.com/us/app/level-up-math-quizzes-gr-1-8/id6760570133",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.level_up_math"
+  },
+  {
+    "slug": "kidkredit",
+    "name": "KidKredit: Chores & Allowance",
+    "category": "family",
+    "logo": "kidkredit.png",
+    "description": "Turn chores into motivation. Parents assign tasks, kids complete them, and rewards help build real-world habits and responsibility.",
+    "ios": "https://apps.apple.com/us/app/kidkredit-chores-allowance/id6764878533",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.kid.kredit"
+  },
+  {
+    "slug": "rise",
+    "name": "Rise: Daily Affirmations",
+    "category": "family",
+    "logo": "rise.png",
+    "description": "Build a positive daily ritual with personalized affirmations, mood check-ins, and guided rituals for every part of your day.",
+    "ios": "https://apps.apple.com/us/app/rise-daily-affirmations/id6796173743",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.rise"
+  },
+  {
+    "slug": "sharepay",
+    "name": "SharePay: Split Bills & Expenses",
+    "category": "money",
+    "logo": "share_pay.png",
+    "description": "Split bills, track group expenses, and settle up with friends, roommates, travel companions, and family.",
+    "ios": "https://apps.apple.com/us/app/sharepay-split-bills-expenses/id6779690045",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.sharepay"
+  },
+  {
+    "slug": "invoice-jet",
+    "name": "Invoice Maker: Invoice Jet",
+    "category": "money",
+    "logo": "invoicejet.png",
+    "description": "Create professional invoices and estimates, scan receipts, track expenses, manage clients, and get paid faster from your phone.",
+    "ios": "https://apps.apple.com/us/app/invoice-maker-invoice-jet/id6773543463",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.invoice.jet"
+  },
+  {
+    "slug": "buzz-words",
+    "name": "Buzz Words: Party Word Game",
+    "category": "games",
+    "logo": "buzz-words.png",
+    "description": "A fast party word game: get your team to guess the secret word without saying any of the forbidden buzz words.",
+    "ios": "https://apps.apple.com/us/app/buzz-words-party-word-game/id6761231089",
+    "android": ""
+  },
+  {
+    "slug": "2048-ultimate",
+    "name": "2048 Ultimate",
+    "category": "games",
+    "logo": "ultimate2048.png",
+    "description": "A polished take on the classic 2048 puzzle. Slide, merge, strategize, and chase your highest score.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.ultimate2048"
+  }
+]

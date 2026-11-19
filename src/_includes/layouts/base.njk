@@ -1,0 +1,46 @@
+{%- set L = languages | findBy("code", lang or "en") -%}
+{%- set isLegal = doc == "privacy" or doc == "terms" -%}
+<!DOCTYPE html>
+<html lang="{{ L.hreflang if L else 'en' }}" dir="{{ L.dir if (L and L.dir) else 'ltr' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title and section != "home" %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} | {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ description or (title + ' | ' + site.name) }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  {%- if isLegal %}
+  {%- for l in languages %}
+  {%- set alt = collections.legal | legalPage(doc, l.code) %}
+  {%- if alt %}
+  <link rel="alternate" hreflang="{{ l.hreflang }}" href="{{ site.url }}{{ alt.url }}">
+  {%- endif %}
+  {%- endfor %}
+  {%- set altEn = collections.legal | legalPage(doc, "en") %}
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ altEn.url }}">
+  {%- endif %}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta name="twitter:card" content="summary">
+
+  <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v={{ build.version }}">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/js/site.js?v={{ build.version }}" defer></script>
+</head>
+<body class="page-{{ section or 'default' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "partials/header.njk" %}
+  <main id="main">
+    {{ content | safe }}
+  </main>
+  {% include "partials/footer.njk" %}
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

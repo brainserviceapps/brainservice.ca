@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+section: contact
+title: Contact
+description: Contact Brainservice Incorporated for app support, feedback, privacy questions or account deletion requests.
+permalink: /contact.html
+---
+{% import "partials/icons.njk" as icon %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Contact</p>
+    <h1 class="display">Contact us</h1>
+    <p class="lede">If you have questions about our apps or our privacy practices, or you need support, email us.</p>
+  </div>
+</section>
+
+<div class="wrap contact-grid">
+  <section class="panel" aria-labelledby="support-title">
+    <h2 id="support-title">App support</h2>
+    <p>One inbox handles support, feedback and privacy questions for all our apps.</p>
+
+    <div class="email-box">
+      <span class="email">{{ site.emailUser }} [at] {{ site.emailDomain }}</span>
+      <span class="email-actions">
+        <a class="btn btn-accent" href="#" data-mailto data-user="{{ site.emailUser }}" data-domain="{{ site.emailDomain }}" hidden>{{ icon.mail() }} Email us</a>
+        <button type="button" class="btn btn-ghost" data-copy-email data-user="{{ site.emailUser }}" data-domain="{{ site.emailDomain }}" hidden>{{ icon.copy() }} Copy</button>
+      </span>
+    </div>
+
+    <ul class="checklist">
+      <li>{{ icon.check() }}<span>Tell us <strong>which app</strong> you're using.</span></li>
+      <li>{{ icon.check() }}<span>Include your <strong>device</strong> and <strong>app version</strong> if something isn't working.</span></li>
+      <li>{{ icon.check() }}<span>For account questions, use the <strong>email you sign in with</strong> (Google or Apple).</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Privacy &amp; your account</h2>
+    <p>Ask us to delete your data, or read how we handle it.</p>
+    <ul class="link-list">
+      <li><a href="/delete-account-request.html"><span>Delete my account<small>Remove your account and data from an app</small></span>{{ icon.chevron() }}</a></li>
+      <li><a href="/privacy-policy.html"><span>Privacy Policy<small>Available in {{ languages.length }} languages</small></span>{{ icon.chevron() }}</a></li>
+      <li><a href="/terms-of-service.html"><span>Terms of Service<small>The rules for using our apps</small></span>{{ icon.chevron() }}</a></li>
+    </ul>
+    <p class="company-meta">{{ site.name }} · {{ site.location }}</p>
+  </section>
+</div>

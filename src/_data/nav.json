@@ -1,0 +1,7 @@
+[
+  { "key": "home", "label": "Home", "url": "/" },
+  { "key": "apps", "label": "Apps", "url": "/apps.html" },
+  { "key": "privacy", "label": "Privacy", "url": "/privacy-policy.html" },
+  { "key": "terms", "label": "Terms", "url": "/terms-of-service.html" },
+  { "key": "contact", "label": "Contact", "url": "/contact.html", "button": true }
+]

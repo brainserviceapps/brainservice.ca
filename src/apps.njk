@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+section: apps
+title: Our Apps
+description: Explore mobile apps created by Brainservice Incorporated for iPhone, iPad and Android.
+permalink: /apps.html
+---
+{% import "partials/icons.njk" as icon %}
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Apps</p>
+    <h1 class="display">Our apps</h1>
+    <p class="lede">{{ apps.length }} apps for iPhone, iPad and Android, from daily trivia and party games to tools that help you save money.</p>
+    <nav class="chips" aria-label="App categories">
+      {%- for cat in categories %}
+      <a class="chip" href="#{{ cat.id }}">{{ cat.name }} <span class="count">{{ (apps | inCategory(cat.id)).length }}</span></a>
+      {%- endfor %}
+    </nav>
+  </div>
+</section>
+
+<div class="wrap">
+  {%- for cat in categories %}
+  {%- set catApps = apps | inCategory(cat.id) %}
+  {%- if catApps.length %}
+  <section class="category" id="{{ cat.id }}" aria-labelledby="{{ cat.id }}-title">
+    <div class="category-head">
+      <h2 id="{{ cat.id }}-title">{{ cat.name }}</h2>
+      <p>{{ cat.blurb }}</p>
+    </div>
+    <div class="card-grid">
+      {%- for app in catApps %}
+      <article class="app-card" id="{{ app.slug }}">
+        <span class="app-icon{{ ' is-contain' if app.iconFit == 'contain' }}">{{ appIcons[app.slug] | iconPicture(app.name + " icon", "88px") | safe }}</span>
+        <div>
+          <h3>{{ app.name }}</h3>
+          <p class="desc">{{ app.description }}</p>
+          <div class="stores">{{ icon.storeButtons(app) }}</div>
+        </div>
+        <button type="button" class="share-btn" data-share="{{ app.slug }}" data-share-title="{{ app.name }}" aria-label="Share {{ app.name }}">{{ icon.share() }}</button>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</div>
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Questions about an app?</h2>
+        <p>We're happy to help with support, feedback, or account and privacy requests.</p>
+      </div>
+      <div class="band-actions">
+        <a class="btn btn-light" href="/contact.html">Contact us</a>
+      </div>
+    </div>
+  </div>
+</section>

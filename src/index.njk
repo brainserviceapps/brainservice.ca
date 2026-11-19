@@ -1,0 +1,112 @@
+---
+layout: layouts/base.njk
+section: home
+title: Home
+description: Brainservice Incorporated builds mobile apps for iPhone, iPad and Android, from daily trivia and party games to tools that help you save money.
+permalink: /index.html
+---
+{% import "partials/icons.njk" as icon %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>App studio · {{ site.location }}</p>
+      <h1 class="display">Smart minds<br> at <span class="accent">your service.</span></h1>
+      <p class="lede">We build apps with clean design, fast performance and experiences people enjoy, from daily trivia and party games to tools that help you save money.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/apps.html">Explore our apps {{ icon.arrow() }}</a>
+        <a class="btn btn-ghost" href="/contact.html">Get support</a>
+      </div>
+      <p class="store-note">
+        <span>{{ icon.apple() }} App Store</span>
+        <span>{{ icon.play(true) }} Google Play</span>
+        <span>{{ apps.length }} apps and counting</span>
+      </p>
+    </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <div class="mosaic">
+        {%- for app in apps.slice(0, 15) %}
+        {%- if loop.index0 == 5 %}
+        <div class="mosaic-tile mosaic-count" style="--i: 99"><strong>{{ apps.length }}</strong><span>apps</span></div>
+        {%- endif %}
+        <div class="mosaic-tile{{ ' is-contain' if app.iconFit == 'contain' }}" style="--i: {{ loop.index0 }}">
+          {{ appIcons[app.slug] | iconPicture("", "120px") | safe }}
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apps">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Our apps</p>
+        <h2>For game night, payday and everything in between.</h2>
+      </div>
+      <a class="link-arrow" href="/apps.html">Browse all apps {{ icon.arrow() }}</a>
+    </div>
+
+    <div class="tile-grid">
+      {%- for app in apps %}
+      {%- set cat = categories | findBy("id", app.category) %}
+      <a class="app-tile" href="/apps.html#{{ app.slug }}">
+        <span class="app-icon{{ ' is-contain' if app.iconFit == 'contain' }}">{{ appIcons[app.slug] | iconPicture("", "60px") | safe }}</span>
+        <div>
+          <h3>{{ app.name }}</h3>
+          <p>{{ app.description }}</p>
+        </div>
+        <span class="tile-foot">
+          <span>{{ cat.name }}</span>
+          {%- if app.ios or app.android %}{{ icon.platforms(app) }}{% else %}<span class="tag tag-soon">Coming soon</span>{% endif %}
+        </span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Our approach</p>
+        <h2>Built to respect your privacy.</h2>
+      </div>
+    </div>
+    <div class="value-grid">
+      <div class="value">
+        <div class="value-icon">{{ icon.card() }}</div>
+        <h3>Payments stay with Apple and Google</h3>
+        <p>Every purchase and subscription goes through the App Store or Google Play. We never collect or store your card details.</p>
+      </div>
+      <div class="value">
+        <div class="value-icon">{{ icon.shield() }}</div>
+        <h3>Safer for kids</h3>
+        <p>In our apps for children, personalized ads are turned off, analytics run in child-compliant mode, and there's no behavioural profiling.</p>
+      </div>
+      <div class="value">
+        <div class="value-icon">{{ icon.trash() }}</div>
+        <h3>Your data, your call</h3>
+        <p>You can ask us to delete your account and data for any of our apps. <a href="/delete-account-request.html">Here's how</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>Need help with one of our apps?</h2>
+        <p>Email <span class="email">{{ site.emailUser }} [at] {{ site.emailDomain }}</span> with the app name and what's going on.</p>
+      </div>
+      <div class="band-actions">
+        <a class="btn btn-light" href="/contact.html">Contact support</a>
+        <a class="btn btn-ghost" href="/privacy-policy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</section>

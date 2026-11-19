@@ -1,0 +1,5 @@
+[
+  { "id": "games", "name": "Games & Trivia", "blurb": "Daily sports trivia grids, word puzzles and party games for game night." },
+  { "id": "money", "name": "Money & Productivity", "blurb": "Find settlements, split bills, compare prices and send invoices." },
+  { "id": "family", "name": "Family & Wellbeing", "blurb": "Math practice for kids, chores and allowance, and daily affirmations." }
+]

@@ -1,0 +1,62 @@
+---
+layout: layouts/base.njk
+---
+{%- set L = languages | findBy("code", lang or "en") -%}
+{%- set parsed = content | withToc -%}
+{%- set isLegal = doc == "privacy" or doc == "terms" -%}
+
+<section class="doc-hero">
+  <div class="wrap">
+    {%- if isLegal %}
+    {%- set pp = collections.legal | legalPage("privacy", lang) %}
+    {%- set tos = collections.legal | legalPage("terms", lang) %}
+    <div class="doc-bar">
+      <nav class="doc-tabs" aria-label="Legal documents">
+        {%- if pp %}<a href="{{ pp.url }}"{% if doc == "privacy" %} aria-current="page"{% endif %}>{{ pp.data.title }}</a>{% endif %}
+        {%- if tos %}<a href="{{ tos.url }}"{% if doc == "terms" %} aria-current="page"{% endif %}>{{ tos.data.title }}</a>{% endif %}
+      </nav>
+      <details class="lang-menu">
+        <summary aria-label="Language: {{ L.name }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+          <span>{{ L.name }}</span>
+          <svg class="chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="lang-list">
+          {%- for l in languages %}
+          {%- set p = collections.legal | legalPage(doc, l.code) %}
+          {%- if p %}
+          <li><a href="{{ p.url }}" hreflang="{{ l.hreflang }}"{% if l.code == lang %} aria-current="true"{% endif %}><span lang="{{ l.hreflang }}" dir="{{ l.dir or 'ltr' }}">{{ l.name }}</span></a></li>
+          {%- endif %}
+          {%- endfor %}
+        </ul>
+      </details>
+    </div>
+    {%- else %}
+    <p class="kicker">{{ kicker or "Legal" }}</p>
+    {%- endif %}
+    <h1 class="{{ 'display' if (lang or 'en') == 'en' }}">{{ title }}</h1>
+    {%- if updated %}<p class="doc-updated">{{ updated | safe }}</p>{% endif %}
+  </div>
+</section>
+
+<div class="wrap doc-layout">
+  {%- if parsed.toc.length > 2 %}
+  <aside class="doc-toc" aria-label="{{ L.contents }}">
+    <details class="toc-mobile">
+      <summary>{{ L.contents }} <span class="toc-count">{{ parsed.toc.length }}</span></summary>
+      <ol>
+        {%- for item in parsed.toc %}<li><a href="#{{ item.id }}">{{ item.text }}</a></li>{% endfor %}
+      </ol>
+    </details>
+    <nav class="toc-desktop">
+      <p class="toc-title">{{ L.contents }}</p>
+      <ol>
+        {%- for item in parsed.toc %}<li><a href="#{{ item.id }}">{{ item.text }}</a></li>{% endfor %}
+      </ol>
+    </nav>
+  </aside>
+  {%- endif %}
+  <article class="prose">
+    {{ parsed.html | safe }}
+  </article>
+</div>
