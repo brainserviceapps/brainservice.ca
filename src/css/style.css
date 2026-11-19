@@ -301,23 +301,7 @@ ul, ol { margin: 0; padding: 0; }
   align-items: center; gap: clamp(32px, 5vw, 64px);
 }
 
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 6px 14px 6px 8px; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--line);
-  font-size: 14px; font-weight: 500; color: var(--ink-2);
-  box-shadow: var(--shadow-sm);
-}
-.eyebrow .pulse {
-  width: 22px; height: 22px; border-radius: 999px; display: grid; place-items: center;
-  background: var(--accent-soft);
-}
-.eyebrow .pulse::before {
-  content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--accent);
-}
-
 .hero h1 {
-  margin-top: 22px;
   font-size: clamp(42px, 6vw, 72px);
   line-height: 1;
 }
