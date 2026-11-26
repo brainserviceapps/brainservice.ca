@@ -119,14 +119,26 @@ async function readAppleApps() {
   return [...byId.values()];
 }
 
+// Some apps aren't offered in every country (Buzz Words isn't in the US),
+// so the developer page and each listing are read from each of these.
+const PLAY_COUNTRIES = ["US", "CA"];
+
 async function readPlayApps() {
-  const html = await get(
-    `https://play.google.com/store/apps/developer?id=${encodeURIComponent(PLAY_DEVELOPER).replace(/%20/g, "+")}&hl=en&gl=US`
-  );
-  const ids = [...new Set([...html.matchAll(/\/store\/apps\/details\?id=([\w.]+)/g)].map((m) => m[1]))];
+  const ids = new Set();
+  for (const gl of PLAY_COUNTRIES) {
+    const html = await get(
+      `https://play.google.com/store/apps/developer?id=${encodeURIComponent(PLAY_DEVELOPER).replace(/%20/g, "+")}&hl=en&gl=${gl}`
+    );
+    for (const m of html.matchAll(/\/store\/apps\/details\?id=([\w.]+)/g)) ids.add(m[1]);
+  }
   const apps = [];
   for (const id of ids) {
-    const page = await get(`https://play.google.com/store/apps/details?id=${id}&hl=en&gl=US`);
+    let page = null;
+    for (const gl of PLAY_COUNTRIES) {
+      page = await get(`https://play.google.com/store/apps/details?id=${id}&hl=en&gl=${gl}`).catch(() => null);
+      if (page) break;
+    }
+    if (!page) continue;
     let info = null;
     for (const m of page.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
       try {
