@@ -28,6 +28,7 @@ export default function (eleventyConfig) {
       "app-ads.txt": (text) => /pub-\d+/.test(text),
       CNAME: (text) => text.trim() === "brainservice.ca",
       "delete-account-request.html": hasHeading,
+      "tv-privacy-policy.html": hasHeading,
     };
     for (const { code } of languages) {
       const suffix = code === "en" ? "" : `-${code}`;
