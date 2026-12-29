@@ -114,6 +114,36 @@
     });
   });
 
+  // ---- Screenshot viewer --------------------------------------------------
+  var lb = document.querySelector("dialog.lightbox");
+  if (lb && typeof lb.showModal === "function") {
+    var lbImg = lb.querySelector("img"), group = [], idx = 0;
+    var prev = lb.querySelector(".lb-prev"), next = lb.querySelector(".lb-next");
+    function show(i) {
+      idx = (i + group.length) % group.length;
+      lbImg.src = group[idx].dataset.full;
+      lbImg.alt = group[idx].querySelector("img").alt;
+      prev.hidden = next.hidden = group.length < 2;
+    }
+    document.querySelectorAll(".shots").forEach(function (g) {
+      var links = Array.prototype.slice.call(g.querySelectorAll(".shot"));
+      links.forEach(function (a, i) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          group = links; show(i); lb.showModal();
+        });
+      });
+    });
+    prev.addEventListener("click", function () { show(idx - 1); });
+    next.addEventListener("click", function () { show(idx + 1); });
+    lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(idx - 1);
+      if (e.key === "ArrowRight") show(idx + 1);
+    });
+  }
+
   // ---- Email address -------------------------------------------------------
   // The address is written as "support [at] brainservice.ca" in the HTML so
   // simple scrapers can't harvest it. These buttons assemble it in the browser.

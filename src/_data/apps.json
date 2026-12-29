@@ -6,7 +6,10 @@
     "logo": "last-pod.png",
     "description": "Social deduction party game: find the imposter, bluff friends, escape the aliens.",
     "ios": "",
-    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.last_pod"
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.last_pod",
+    "tv": [
+      "google"
+    ]
   },
   {
     "slug": "match-blitz",
@@ -15,7 +18,10 @@
     "logo": "match-blitz.png",
     "description": "Spot matching emojis, solve daily puzzles and battle friends online or offline.",
     "ios": "",
-    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.matchblitz"
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.matchblitz",
+    "tv": [
+      "google"
+    ]
   },
   {
     "slug": "wordhopper",
@@ -24,7 +30,10 @@
     "logo": "wordhopper.png",
     "description": "Find hidden words, solve word puzzles, and collect cute bunny outfits.",
     "ios": "https://apps.apple.com/app/id6819917827",
-    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.wordhopper"
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.wordhopper",
+    "tv": [
+      "google"
+    ]
   },
   {
     "slug": "settle-up",
@@ -70,7 +79,10 @@
     "logo": "guess_it_up.png",
     "description": "A fast-paced party guessing game featuring charades, drawing, clues, and plenty of ways to bring friends together.",
     "ios": "https://apps.apple.com/app/id6760603564",
-    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.guessitup"
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.guessitup",
+    "tv": [
+      "google"
+    ]
   },
   {
     "slug": "gridlocked-basketball",
@@ -106,7 +118,10 @@
     "logo": "level_up_math.png",
     "description": "Build math skills with quick, engaging flash cards and quizzes designed for Grades 1–8.",
     "ios": "https://apps.apple.com/app/id6760570133",
-    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.level_up_math"
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.level_up_math",
+    "tv": [
+      "google"
+    ]
   },
   {
     "slug": "kidkredit",
@@ -151,7 +166,10 @@
     "logo": "buzz-words.png",
     "description": "A fast party word game: get your team to guess the secret word without saying any of the forbidden buzz words.",
     "ios": "https://apps.apple.com/app/id6761231089",
-    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.blacklist"
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.blacklist",
+    "tv": [
+      "google"
+    ]
   },
   {
     "slug": "2048-ultimate",

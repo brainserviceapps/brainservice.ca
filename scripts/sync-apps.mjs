@@ -19,6 +19,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { syncScreenshots } from "./sync-screenshots.mjs";
 
 const APPLE_DEVELOPER_ID = "1876578822"; // apps.apple.com/developer/brainservice-incorporated/id1876578822
 const APPLE_COUNTRIES = ["us", "ca"];
@@ -112,12 +113,47 @@ async function readAppleApps() {
         url: `https://apps.apple.com/app/id${r.trackId}`,
         icon: (r.artworkUrl512 || "").replace(/\/[^/]+\.(jpg|png)$/, "/512x512bb.png"),
         genre: r.primaryGenreName || "",
+        tv: (r.supportedDevices || []).some((d) => /AppleTV/i.test(d)) || (r.appletvScreenshotUrls || []).length > 0,
         description: r.description || "",
         released: r.releaseDate || "",
       });
     }
   }
   return [...byId.values()];
+}
+
+// Google TV: TV screenshots are landscape 16:9 (1280x720 and up), which
+// phone and tablet screenshots aren't. The listing page
+// doesn't label screenshots by device, so each one's real size is read from
+// the first bytes of the full-size image.
+function imageSize(b) {
+  if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.slice(0, 4).toString() === "RIFF" && b.slice(12, 16).toString() === "VP8X")
+    return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i + 9 < b.length; ) {
+      const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (marker === 0xc0 || marker === 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+async function hasTvScreenshots(page) {
+  const urls = new Map();
+  for (const m of page.matchAll(/<img[^>]*alt="Screenshot (\d+) of \d+"[^>]*>/g)) {
+    const src = m[0].match(/src="(https:\/\/play-lh\.googleusercontent\.com\/[^"=]+)/)?.[1];
+    if (src && !urls.has(+m[1])) urls.set(+m[1], src);
+  }
+  // TV screenshots usually come last, so check from the end.
+  for (const n of [...urls.keys()].sort((a, b) => b - a)) {
+    const res = await fetch(`${urls.get(n)}=s0`, { headers: { "User-Agent": UA, Accept: "image/png", Range: "bytes=0-65535" } }).catch(() => null);
+    if (!res?.ok) continue;
+    const size = imageSize(Buffer.from(await res.arrayBuffer()));
+    if (size && size[0] >= 1280 && size[0] * 9 === size[1] * 16) return true;
+  }
+  return false;
 }
 
 // Some apps aren't offered in every country (Buzz Words isn't in the US),
@@ -156,6 +192,7 @@ async function readPlayApps() {
       icon: info.image ? `${info.image}=s512` : "",
       genre: info.applicationCategory || "",
       description: info.description || "",
+      tv: await hasTvScreenshots(page),
     });
   }
   return apps;
@@ -174,7 +211,7 @@ async function downloadIcon(url, slug) {
 }
 
 const apps = JSON.parse(await readFile(APPS_FILE, "utf8"));
-const log = { added: [], linked: [], renamed: [], maybeRenamed: [], urls: [], missing: [], names: [] };
+const log = { added: [], linked: [], renamed: [], maybeRenamed: [], urls: [], missing: [], names: [], tv: [] };
 
 console.log("Reading App Store…");
 const apple = await readAppleApps();
@@ -239,6 +276,23 @@ for (const app of apps) {
   }
 }
 
+// 3b. TV badges: add "google" / "apple" when the store shows TV support.
+// Badges set by hand in apps.json are never removed.
+function addTv(app, a, p) {
+  const tv = new Set(app.tv || []);
+  const before = tv.size;
+  if (p?.tv) tv.add("google");
+  if (a?.tv) tv.add("apple");
+  if (tv.size === before) return;
+  app.tv = [...tv].sort();
+  return true;
+}
+for (const app of apps) {
+  const { apple: a, play: p } = storeNames.get(app) || {};
+  const had = new Set(app.tv || []);
+  if (addTv(app, a, p)) log.tv.push(`${app.name}: ${app.tv.filter((t) => !had.has(t)).map((t) => (t === "google" ? "Google TV" : "Apple TV")).join(", ")}`);
+}
+
 // 4. Anything left is a new app. Pair iOS and Android versions by name.
 const newApps = [];
 const leftoverPlay = play.filter((p) => !matchedPlay.has(p.id));
@@ -263,6 +317,7 @@ for (const { a, p } of newApps) {
     ios: a?.url || "",
     android: p?.url || "",
   };
+  if (addTv(entry, a, p)) log.tv.push(`${name}: ${entry.tv.map((t) => (t === "google" ? "Google TV" : "Apple TV")).join(", ")}`);
   added.push(entry);
   log.added.push(`${name} [${entry.category}] ${[a && "App Store", p && "Google Play"].filter(Boolean).join(" + ")}`);
 }
@@ -276,15 +331,18 @@ const section = (title, items) => items.length && console.log(`\n${title}\n${ite
 section("New apps added:", log.added);
 section("Store links added:", log.linked);
 section("Renamed:", log.renamed);
+section("TV badges added (from TV-sized store screenshots):", log.tv);
 section("Store URLs refreshed:", log.urls);
 section("Not found (left on the site; remove by hand if retired):", log.missing);
 section("Google Play title looks different (kept the site name, check by hand):", log.maybeRenamed);
 section("Site name differs from store title (kept the site name):", log.names);
 
-const changed = log.added.length + log.linked.length + log.renamed.length + log.urls.length;
+const changed = log.added.length + log.linked.length + log.renamed.length + log.urls.length + log.tv.length;
 if (!changed) console.log("\napps.json is already up to date.");
 else if (DRY) console.log("\nDry run: nothing written.");
 else {
   await writeFile(APPS_FILE, JSON.stringify(apps, null, 2) + "\n");
   console.log(`\nUpdated src/_data/apps.json${log.added.length || log.renamed.length ? " and downloaded icons to logos/" : ""}.`);
 }
+// New apps (and any app without screenshots) get their first store screenshots.
+if (!DRY) await syncScreenshots();

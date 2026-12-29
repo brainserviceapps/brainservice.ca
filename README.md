@@ -21,6 +21,7 @@ Open the URL it prints (usually http://localhost:8080). Pages reload as you edit
 | App list (names, descriptions, store links, category) | `src/_data/apps.json` |
 | App categories | `src/_data/categories.json` |
 | App icons (full-size uploads; resized automatically at build) | `logos/` |
+| App screenshots, shown on the Apps page in filename order | `screenshots/<app-slug>/` |
 | Top navigation | `src/_data/nav.json` |
 | Home, Apps, Contact, Account deletion pages | `src/index.njk`, `src/apps.njk`, `src/contact.njk`, `src/delete-account-request.njk` |
 | Privacy Policy, one file per language | `src/privacy-policy/<code>.html` |
@@ -47,6 +48,9 @@ This reads the Brainservice developer pages on the App Store and Google Play, th
 - adds a store link when an existing app launches on the other store
 - picks up renames when the App Store title changes
 - keeps hand-written names, descriptions and categories, and only reports where they differ from the store
+
+- downloads the first two store screenshots for any app that has none (`npm run sync-screenshots` does just this; `-- --refresh` re-downloads all; replace the files by hand to use your own)
+- adds a **Google TV** badge when the Play listing has 16:9 TV screenshots, and an **Apple TV** badge when the App Store lists Apple TV support. To badge an app by hand, add `"tv": ["google"]` (or `"apple"`) to it in `apps.json`; the sync never removes a badge.
 
 New apps get their category and description from the store. Review both before deploying.
 

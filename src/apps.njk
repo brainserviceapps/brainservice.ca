@@ -35,9 +35,22 @@ permalink: /apps.html
         <span class="app-icon{{ ' is-contain' if app.iconFit == 'contain' }}">{{ appIcons[app.slug] | iconPicture(app.name + " icon", "88px") | safe }}</span>
         <div>
           <h3>{{ app.name }}</h3>
+          {%- if app.tv and app.tv.length %}
+          <p class="tv-badges">{% for t in app.tv %}<span class="tag tag-tv">{{ icon.tv() }}{{ "Google TV" if t == "google" else "Apple TV" }}</span>{% endfor %}</p>
+          {%- endif %}
           <p class="desc">{{ app.description }}</p>
           <div class="stores">{{ icon.storeButtons(app) }}</div>
         </div>
+        {%- set shots = appShots[app.slug] %}
+        {%- if shots and shots.length %}
+        <div class="shots" data-gallery="{{ app.name }}">
+          {%- for shot in shots %}
+          <a class="shot" href="{{ shot.full }}" data-full="{{ shot.full }}" aria-label="{{ app.name }} screenshot {{ loop.index }} of {{ shots.length }}, enlarge">
+            {{ shot.meta | iconPicture(app.name + " screenshot " + loop.index, "(max-width: 520px) 42vw, 180px", "shot-img") | safe }}
+          </a>
+          {%- endfor %}
+        </div>
+        {%- endif %}
         <button type="button" class="share-btn" data-share="{{ app.slug }}" data-share-title="{{ app.name }}" aria-label="Share {{ app.name }}">{{ icon.share() }}</button>
       </article>
       {%- endfor %}
@@ -46,6 +59,13 @@ permalink: /apps.html
   {%- endif %}
   {%- endfor %}
 </div>
+
+<dialog class="lightbox" aria-label="Screenshot">
+  <button type="button" class="lb-close" aria-label="Close">&times;</button>
+  <button type="button" class="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+  <img alt="">
+  <button type="button" class="lb-next" aria-label="Next screenshot">&#8250;</button>
+</dialog>
 
 <section class="section">
   <div class="wrap">

@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addWatchTarget("logos/");
+  eleventyConfig.addWatchTarget("screenshots/");
 
   // Safety net: these files must exist at the site root (brainservice.ca/<file>).
   // AdMob requires app-ads.txt, GitHub Pages needs CNAME, and the app store
