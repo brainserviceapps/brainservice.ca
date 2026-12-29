@@ -344,5 +344,5 @@ else {
   await writeFile(APPS_FILE, JSON.stringify(apps, null, 2) + "\n");
   console.log(`\nUpdated src/_data/apps.json${log.added.length || log.renamed.length ? " and downloaded icons to logos/" : ""}.`);
 }
-// New apps (and any app without screenshots) get their first store screenshots.
+// Screenshots: new apps get them, and changed store listings are refreshed.
 if (!DRY) await syncScreenshots();

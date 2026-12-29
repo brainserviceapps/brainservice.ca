@@ -1,0 +1,13 @@
+{
+  "source": "App Store",
+  "urls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/61/25/8d/61258d77-f32b-7915-e48b-d071b8af08ef/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2026-03-14_at_10.00.25.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f7/48/19/f74819cf-96a2-4402-921c-aff93a08eecd/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2026-03-14_at_09.45.36.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/38/85/45/388545a3-260d-25bc-6d62-2b7c4ef0c915/Simulator_Screenshot_-_iPhone_17_Pro_Max_-_2026-03-14_at_10.05.45.png/1290x0w.png"
+  ],
+  "files": {
+    "1.jpg": "790e15e9c984242d0304ecdb6bcb5e96c687dd237f263c4f82feda6ffd217667",
+    "2.jpg": "eb969de62110be90e90f67e28da5f2da5b3b3373a1c7a17453c2d5f49553db50",
+    "3.jpg": "089d6d176ab0835e75f00eadea12b5b4ec817acfe4db199cdee0e1bea4ab885a"
+  }
+}

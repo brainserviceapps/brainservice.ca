@@ -1,14 +1,15 @@
 #!/usr/bin/env node
-// Downloads the first screenshots of each app from its store listing into
-// screenshots/<slug>/ (App Store iPhone screenshots first, Google Play for
-// Android-only apps). Apps whose folder already has images are skipped, so
-// you can replace or reorder any app's screenshots by hand.
+// Keeps screenshots/<slug>/ in step with each app's store listing: the first
+// three App Store iPhone screenshots, or Google Play's for Android-only apps.
+// New apps get screenshots, and when a listing's screenshots change the new
+// ones are downloaded. A folder you edit by hand is never overwritten.
 //
-//   npm run sync-screenshots              fill in missing screenshots
-//   npm run sync-screenshots -- --refresh replace every app's screenshots
+//   npm run sync-screenshots              add new / update changed screenshots
+//   npm run sync-screenshots -- --refresh re-download every app, hand edits too
 //
-// sync-apps runs this automatically after adding apps.
+// sync-apps runs this every time.
 
+import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,36 +64,68 @@ async function playShots(androidUrl) {
   return [];
 }
 
+// Each folder the sync fills gets a .source.json recording which store images
+// it came from and a fingerprint of each file it saved. On the next sync:
+//   - the store's first screenshots changed  -> download the new ones
+//   - a file no longer matches its fingerprint -> you edited the folder by hand,
+//     so it is left alone from then on (delete .source.json to hand it back)
+const sha = (b) => createHash("sha256").update(b).digest("hex");
+
+async function folderState(dir) {
+  const images = (await readdir(dir).catch(() => [])).filter((f) => IMAGE.test(f)).sort();
+  const record = JSON.parse(await readFile(path.join(dir, ".source.json"), "utf8").catch(() => "null"));
+  if (!images.length) return { images, record, handMade: false };
+  if (!record) return { images, record, handMade: true };
+  const saved = Object.keys(record.files || {}).sort();
+  if (saved.join() !== images.join()) return { images, record, handMade: true };
+  for (const f of images) {
+    if (sha(await readFile(path.join(dir, f))) !== record.files[f]) return { images, record, handMade: true };
+  }
+  return { images, record, handMade: false };
+}
+
 export async function syncScreenshots({ refresh = false, log = console.log } = {}) {
   const apps = JSON.parse(await readFile(path.join(ROOT, "src/_data/apps.json"), "utf8"));
-  const summary = { added: [], kept: [], missing: [] };
+  const summary = { added: [], updated: [], handMade: [], missing: [] };
   for (const app of apps) {
     const dir = path.join(SHOTS_DIR, app.slug);
-    const existing = (await readdir(dir).catch(() => [])).filter((f) => IMAGE.test(f));
-    if (existing.length && !refresh) { summary.kept.push(app.name); continue; }
+    const state = await folderState(dir);
+    if (state.handMade && !refresh) { summary.handMade.push(app.name); continue; }
     let urls = await appleShots(app.ios).catch(() => []);
     let source = "App Store";
     if (!urls.length) { urls = await playShots(app.android).catch(() => []); source = "Google Play"; }
+    if (!urls.length) { if (!state.images.length) summary.missing.push(app.name); continue; }
+    const wanted = urls.slice(0, PER_APP);
+    // Same store images as last time: nothing to do.
+    if (!refresh && state.record && JSON.stringify(state.record.urls) === JSON.stringify(wanted)) continue;
     const files = [];
-    for (const url of urls) {
-      if (files.length >= PER_APP) break;
+    for (const url of wanted) {
       const bytes = await get(url, "bytes").catch(() => null);
       if (!bytes || !extFor(bytes)) continue;
       // Store a web-sized copy (the build makes smaller versions from it).
-      files.push({ bytes: await sharp(bytes).resize({ width: 860, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer(), ext: "jpg" });
+      files.push(await sharp(bytes).resize({ width: 860, withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer());
     }
-    if (!files.length) { summary.missing.push(app.name); continue; }
+    if (!files.length) { if (!state.images.length) summary.missing.push(app.name); continue; }
     await rm(dir, { recursive: true, force: true });
     await mkdir(dir, { recursive: true });
-    for (const [i, f] of files.entries()) await writeFile(path.join(dir, `${i + 1}.${f.ext}`), f.bytes);
-    summary.added.push(`${app.name} (${files.length} from ${source})`);
+    const record = { source, urls: wanted, files: {} };
+    for (const [i, bytes] of files.entries()) {
+      const name = `${i + 1}.jpg`;
+      await writeFile(path.join(dir, name), bytes);
+      record.files[name] = sha(bytes);
+    }
+    await writeFile(path.join(dir, ".source.json"), JSON.stringify(record, null, 2) + "\n");
+    (state.images.length ? summary.updated : summary.added).push(`${app.name} (${files.length} from ${source})`);
   }
-  if (summary.added.length) log(`\nScreenshots downloaded:\n${summary.added.map((s) => `  • ${s}`).join("\n")}`);
-  if (summary.missing.length) log(`\nNo screenshots found (add images to screenshots/<slug>/ by hand):\n${summary.missing.map((s) => `  • ${s}`).join("\n")}`);
+  const list = (title, items) => items.length && log(`\n${title}\n${items.map((s) => `  • ${s}`).join("\n")}`);
+  list("Screenshots added:", summary.added);
+  list("Screenshots updated (the store listing changed):", summary.updated);
+  list("Screenshots kept (edited by hand; delete .source.json in the folder to let the sync manage them again):", summary.handMade);
+  list("No screenshots found (add images to screenshots/<slug>/ by hand):", summary.missing);
   return summary;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const s = await syncScreenshots({ refresh: process.argv.includes("--refresh") });
-  if (!s.added.length && !s.missing.length) console.log("Every app already has screenshots.");
+  if (!s.added.length && !s.updated.length && !s.missing.length) console.log("\nScreenshots are up to date.");
 }

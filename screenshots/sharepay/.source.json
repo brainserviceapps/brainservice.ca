@@ -1,0 +1,13 @@
+{
+  "source": "App Store",
+  "urls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/aa/55/8faa55e3-c4fa-116a-c383-b64e938fc1f2/screen1_apple.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b0/01/74/b001744c-c3a7-c5a6-cc0b-21d56fc71c8f/screen2_apple.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/08/bc/bb/08bcbb50-091b-d10c-12b5-c1b323c12a1b/screen3-apple.png/1290x0w.png"
+  ],
+  "files": {
+    "1.jpg": "5b1043e7c7392f525794b5c3cb6740a5ec9f04a67629aacce06305c644556d0c",
+    "2.jpg": "c8ac86a8c4ce2ad685a033d8cd49ee94df2665d365c13534a135e8e08c7c46d4",
+    "3.jpg": "a346e43eada98815fa43c4ae784b5300116abe8c24ea10e4d27ae96df6431e99"
+  }
+}

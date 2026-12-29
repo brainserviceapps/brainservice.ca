@@ -49,7 +49,7 @@ This reads the Brainservice developer pages on the App Store and Google Play, th
 - picks up renames when the App Store title changes
 - keeps hand-written names, descriptions and categories, and only reports where they differ from the store
 
-- downloads the first three store screenshots for any app that has none (`npm run sync-screenshots` does just this; `-- --refresh` re-downloads all; replace the files by hand to use your own)
+- keeps each app's first three store screenshots up to date: new apps get them, and when you change a listing's screenshots the new ones are downloaded (`npm run sync-screenshots` does just this step). If you replace an app's screenshots by hand, the sync leaves that folder alone; delete its `.source.json` to hand it back
 - adds a **Google TV** badge when the Play listing has 16:9 TV screenshots, and an **Apple TV** badge when the App Store lists Apple TV support. To badge an app by hand, add `"tv": ["google"]` (or `"apple"`) to it in `apps.json`; the sync never removes a badge.
 
 New apps get their category and description from the store. Review both before deploying.

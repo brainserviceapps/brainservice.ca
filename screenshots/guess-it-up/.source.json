@@ -1,0 +1,13 @@
+{
+  "source": "App Store",
+  "urls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d6/fc/e4/d6fce42d-b161-effd-d565-b6538814552a/01_charades.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bb/24/60/bb246050-e8e2-7f28-d948-d5e2056f4858/02_decks.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/77/72/81/777281f9-173e-1447-84e0-5c892b924cca/03_teams.png/1290x0w.png"
+  ],
+  "files": {
+    "1.jpg": "166f2efd54d8e50970e5f4265b0822b615a4b562685a65c343205a003d6ec902",
+    "2.jpg": "ca5c7472aab8c7caf8dc8c85975a4cdbb754c6cff92ca062cf6b5b2214875e7b",
+    "3.jpg": "5991510b8944c09ea050027b3837124c4dbf383e50f3a3488649d0444981e7d6"
+  }
+}

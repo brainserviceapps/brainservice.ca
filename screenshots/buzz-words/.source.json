@@ -1,0 +1,13 @@
+{
+  "source": "App Store",
+  "urls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/87/f6/16/87f61666-a0cc-d2da-0fe0-435c244daa77/1_get_them_to_say_it.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/ae/df/08aedf6e-2583-fe82-37cb-c24199afe6d1/2_phones_are_buzzers.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/63/91/54/63915407-875d-c39c-66a0-da2bbd985029/3_team_battles.png/1290x0w.png"
+  ],
+  "files": {
+    "1.jpg": "b8045a4aced078a97d8c4c7284844a1096c05e9e95d127b8155a908d7532b8a2",
+    "2.jpg": "341c248baaccc18c3788ceb94266a5477744c0fc9d543dffcfd33a29ca2f6b6c",
+    "3.jpg": "11c89a6c45b18647fdf36b3f7522b7f0b973eabf02fb189d2dc38c7d730d599b"
+  }
+}
