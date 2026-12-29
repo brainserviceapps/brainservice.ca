@@ -525,9 +525,15 @@ ul, ol { margin: 0; padding: 0; }
 .app-card .desc { margin-top: 8px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
 .app-card .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
-.tv-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.tag-tv { background: var(--accent-soft); color: var(--accent); }
-.tag-tv svg { width: 14px; height: 14px; }
+.tv-works {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 46px;
+  padding: 8px 14px 8px 12px; border-radius: 12px;
+  border: 1px solid var(--line-strong); color: var(--ink);
+}
+.tv-works svg { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.tv-works > span { display: grid; line-height: 1.1; }
+.tv-works > span { font-size: 10px; font-weight: 500; color: var(--ink-3); letter-spacing: .02em; }
+.tv-works strong { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
 
 .shots {
   grid-column: 1 / -1;
@@ -587,7 +593,7 @@ html:not(.js) .share-btn { display: none; }
 @media (max-width: 520px) {
   .app-card { grid-template-columns: 1fr; gap: 14px; }
   .app-card .app-icon { width: 72px; height: 72px; }
-  .app-card .stores .store-btn { flex: 1 1 140px; justify-content: center; }
+  .app-card .stores .store-btn, .app-card .stores .tv-works { flex: 1 1 140px; justify-content: center; }
 }
 
 /* --------------------------------------------------------------------------

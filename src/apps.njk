@@ -35,11 +35,12 @@ permalink: /apps.html
         <span class="app-icon{{ ' is-contain' if app.iconFit == 'contain' }}">{{ appIcons[app.slug] | iconPicture(app.name + " icon", "88px") | safe }}</span>
         <div>
           <h3>{{ app.name }}</h3>
-          {%- if app.tv and app.tv.length %}
-          <p class="tv-badges">{% for t in app.tv %}<span class="tag tag-tv">{{ icon.tv() }}{{ "Google TV" if t == "google" else "Apple TV" }}</span>{% endfor %}</p>
-          {%- endif %}
           <p class="desc">{{ app.description }}</p>
-          <div class="stores">{{ icon.storeButtons(app) }}</div>
+          <div class="stores">{{ icon.storeButtons(app) }}
+            {%- for t in app.tv or [] %}
+            <span class="tv-works">{{ icon.tv() }}<span>Works on<strong>{{ "Google TV" if t == "google" else "Apple TV" }}</strong></span></span>
+            {%- endfor %}
+          </div>
         </div>
         {%- set shots = appShots[app.slug] %}
         {%- if shots and shots.length %}
