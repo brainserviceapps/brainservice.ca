@@ -1,11 +1,29 @@
 [
   {
+    "slug": "last-pod",
+    "name": "Last Pod: Imposter Party Game",
+    "category": "games",
+    "logo": "last-pod.png",
+    "description": "Social deduction party game: find the imposter, bluff friends, escape the aliens.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.last_pod"
+  },
+  {
+    "slug": "match-blitz",
+    "name": "Match Blitz! Emoji Match Game",
+    "category": "games",
+    "logo": "match-blitz.png",
+    "description": "Spot matching emojis, solve daily puzzles and battle friends online or offline.",
+    "ios": "",
+    "android": "https://play.google.com/store/apps/details?id=ca.brainservice.matchblitz"
+  },
+  {
     "slug": "wordhopper",
     "name": "WordHopper: Bunny Word Puzzle",
     "category": "games",
     "logo": "wordhopper.png",
     "description": "Find hidden words, solve word puzzles, and collect cute bunny outfits.",
-    "ios": "",
+    "ios": "https://apps.apple.com/app/id6819917827",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.wordhopper"
   },
   {
