@@ -46,7 +46,7 @@ permalink: /apps.html
         <div class="shots" data-gallery="{{ app.name }}">
           {%- for shot in shots %}
           <a class="shot" href="{{ shot.full }}" data-full="{{ shot.full }}" aria-label="{{ app.name }} screenshot {{ loop.index }} of {{ shots.length }}, enlarge">
-            {{ shot.meta | iconPicture(app.name + " screenshot " + loop.index, "(max-width: 520px) 42vw, 180px", "shot-img") | safe }}
+            {{ shot.meta | iconPicture(app.name + " screenshot " + loop.index, "(max-width: 520px) 30vw, 180px", "shot-img") | safe }}
           </a>
           {%- endfor %}
         </div>

@@ -16,7 +16,7 @@ import sharp from "sharp";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SHOTS_DIR = path.join(ROOT, "screenshots");
-const PER_APP = 2;
+const PER_APP = 3;
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 
