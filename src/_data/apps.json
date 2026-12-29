@@ -14,7 +14,7 @@
     "category": "money",
     "logo": "settle_up.png",
     "description": "Find class action settlements, data breach claims, consumer refunds, and other settlement opportunities you may qualify for.",
-    "ios": "https://apps.apple.com/us/app/settle-up-claim-lawsuit-money/id6760604035",
+    "ios": "https://apps.apple.com/app/id6760604035",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.settleup"
   },
   {
@@ -24,7 +24,7 @@
     "logo": "price_cruncher.png",
     "iconFit": "contain",
     "description": "Compare prices, calculate unit costs, track price history, manage shopping lists, and find the best deal before you buy.",
-    "ios": "https://apps.apple.com/us/app/price-cruncher-price-compare/id6759057196",
+    "ios": "https://apps.apple.com/app/id6759057196",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.price.cruncher"
   },
   {
@@ -33,7 +33,7 @@
     "category": "games",
     "logo": "gridlocked_baseball.png",
     "description": "Test your MLB knowledge with daily 3×3 trivia grids featuring players, teams, stats, awards, and historic achievements.",
-    "ios": "https://apps.apple.com/us/app/gridlocked-baseball-trivia/id6760622130",
+    "ios": "https://apps.apple.com/app/id6760622130",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.gridlocked.baseball"
   },
   {
@@ -42,7 +42,7 @@
     "category": "games",
     "logo": "polyword.png",
     "description": "Find words and solve shape-based spelling puzzles across hundreds of handcrafted challenges. Play offline with no account required.",
-    "ios": "https://apps.apple.com/us/app/polyword-spelling-bee-puzzle/id6760574434",
+    "ios": "https://apps.apple.com/app/id6760574434",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.polyword"
   },
   {
@@ -51,7 +51,7 @@
     "category": "games",
     "logo": "guess_it_up.png",
     "description": "A fast-paced party guessing game featuring charades, drawing, clues, and plenty of ways to bring friends together.",
-    "ios": "https://apps.apple.com/us/app/guess-it-up-party-word-game/id6760603564",
+    "ios": "https://apps.apple.com/app/id6760603564",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.guessitup"
   },
   {
@@ -87,7 +87,7 @@
     "category": "family",
     "logo": "level_up_math.png",
     "description": "Build math skills with quick, engaging flash cards and quizzes designed for Grades 1–8.",
-    "ios": "https://apps.apple.com/us/app/level-up-math-quizzes-gr-1-8/id6760570133",
+    "ios": "https://apps.apple.com/app/id6760570133",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.level_up_math"
   },
   {
@@ -96,7 +96,7 @@
     "category": "family",
     "logo": "kidkredit.png",
     "description": "Turn chores into motivation. Parents assign tasks, kids complete them, and rewards help build real-world habits and responsibility.",
-    "ios": "https://apps.apple.com/us/app/kidkredit-chores-allowance/id6764878533",
+    "ios": "https://apps.apple.com/app/id6764878533",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.kid.kredit"
   },
   {
@@ -105,7 +105,7 @@
     "category": "family",
     "logo": "rise.png",
     "description": "Build a positive daily ritual with personalized affirmations, mood check-ins, and guided rituals for every part of your day.",
-    "ios": "https://apps.apple.com/us/app/rise-daily-affirmations/id6796173743",
+    "ios": "https://apps.apple.com/app/id6796173743",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.rise"
   },
   {
@@ -114,7 +114,7 @@
     "category": "money",
     "logo": "share_pay.png",
     "description": "Split bills, track group expenses, and settle up with friends, roommates, travel companions, and family.",
-    "ios": "https://apps.apple.com/us/app/sharepay-split-bills-expenses/id6779690045",
+    "ios": "https://apps.apple.com/app/id6779690045",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.sharepay"
   },
   {
@@ -123,7 +123,7 @@
     "category": "money",
     "logo": "invoicejet.png",
     "description": "Create professional invoices and estimates, scan receipts, track expenses, manage clients, and get paid faster from your phone.",
-    "ios": "https://apps.apple.com/us/app/invoice-maker-invoice-jet/id6773543463",
+    "ios": "https://apps.apple.com/app/id6773543463",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.invoice.jet"
   },
   {
@@ -132,7 +132,7 @@
     "category": "games",
     "logo": "buzz-words.png",
     "description": "A fast party word game: get your team to guess the secret word without saying any of the forbidden buzz words.",
-    "ios": "https://apps.apple.com/us/app/buzz-words-party-word-game/id6761231089",
+    "ios": "https://apps.apple.com/app/id6761231089",
     "android": "https://play.google.com/store/apps/details?id=ca.brainservice.blacklist"
   },
   {

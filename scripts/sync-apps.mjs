@@ -108,7 +108,8 @@ async function readAppleApps() {
       byId.set(String(r.trackId), {
         id: String(r.trackId),
         name: r.trackName,
-        url: r.trackViewUrl.split("?")[0],
+        // Short link without the name or country, so it survives renames.
+        url: `https://apps.apple.com/app/id${r.trackId}`,
         icon: (r.artworkUrl512 || "").replace(/\/[^/]+\.(jpg|png)$/, "/512x512bb.png"),
         genre: r.primaryGenreName || "",
         description: r.description || "",
