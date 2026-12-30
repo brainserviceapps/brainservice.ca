@@ -1,13 +1,13 @@
 {
   "source": "App Store",
   "urls": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1f/0e/1e/1f0e1e82-34bc-379c-864a-8f3d985180fe/screen1_apple.png/1290x0w.png",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/a4/83/3ca483d9-00d4-a8d3-9598-7168189b9adb/screen2_apple.png/1290x0w.png",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/94/b2/f6/94b2f60f-bf55-5b77-c5c5-46b282540a1f/screen3_apple.png/1290x0w.png"
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/56/34/2d563408-aaff-dce2-bcec-20aa893b3537/01-you-may-be-owed-money.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fe/b2/2c/feb22ccd-bb32-290b-57ff-d82df608eaa8/02-claim-it-before-its-gone.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ec/9a/f1/ec9af1b0-c06e-9dde-485e-c50b36d73f91/03-get-paid.png/1290x0w.png"
   ],
   "files": {
-    "1.jpg": "a9d451a7185059884a2724fb35ef2dbe7c05ebc68393dbe7272eb20a0b5ff0b0",
-    "2.jpg": "864924f672481138d7cb836258cc2ac897c481a62f371098f3902b5bcc7d8461",
-    "3.jpg": "11d1dd90017ef65ce46a92c667f2d3ce905a19b1c948a406018403db0bc3ebda"
+    "1.jpg": "5e04a7fd655ca4c4099246e003b6c3eca379a9226e4d649f9cbadbd513480375",
+    "2.jpg": "1d8b271eafe2523d1e6ae5545f1364c3ddd1c8af762520f4058878c9569d4c2d",
+    "3.jpg": "fb4f7a9f8a66b0021921e86434afd32dc7c6aeabcfd758d6a07c3e3a0dc1b87f"
   }
 }
