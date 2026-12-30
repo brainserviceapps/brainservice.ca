@@ -513,7 +513,7 @@ ul, ol { margin: 0; padding: 0; }
 
 .app-card {
   position: relative;
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 20px;
   padding: clamp(20px, 2.6vw, 28px); border-radius: var(--radius);
   background: var(--surface); border: 1px solid var(--line);
   scroll-margin-top: calc(var(--header-h) + 16px);
@@ -523,7 +523,7 @@ ul, ol { margin: 0; padding: 0; }
 .app-card .app-icon { width: 88px; height: 88px; }
 .app-card h3 { font-size: 20px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; padding-inline-end: 36px; }
 .app-card .desc { margin-top: 8px; color: var(--ink-2); font-size: 15px; line-height: 1.6; }
-.app-card .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.app-card .stores { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: start; gap: 10px; }
 
 .tv-works {
   display: inline-flex; align-items: center; gap: 9px; min-height: 46px;
@@ -594,6 +594,34 @@ html:not(.js) .share-btn { display: none; }
   .app-card { grid-template-columns: 1fr; gap: 14px; }
   .app-card .app-icon { width: 72px; height: 72px; }
   .app-card .stores .store-btn, .app-card .stores .tv-works { flex: 1 1 140px; justify-content: center; }
+}
+
+/* Three buttons (both stores + TV) stay on one line: smaller in narrow cards,
+   then icon-above-text on phones. Widths are the card's, not the screen's. */
+.app-card { container-type: inline-size; }
+@container (max-width: 440px) {
+  .app-card .stores:has(> :nth-child(3)) { flex-wrap: nowrap; align-items: stretch; gap: 6px; }
+  .app-card .stores:has(> :nth-child(3)) > * { flex: 0 1 auto; gap: 7px; padding: 8px 10px; }
+  .app-card .stores:has(> :nth-child(3)) svg { width: 18px; height: 18px; }
+  .app-card .stores:has(> :nth-child(3)) strong { font-size: 13.5px; }
+}
+@container (max-width: 370px) {
+  .app-card .stores:has(> :nth-child(3)) > * { flex: 1 1 0; min-width: 0; flex-direction: column; justify-content: center; gap: 5px; padding: 9px 2px 8px; text-align: center; white-space: nowrap; }
+  .app-card .stores:has(> :nth-child(3)) svg { width: 20px; height: 20px; }
+  .app-card .stores:has(> :nth-child(3)) :is(small, .tv-works > span) { font-size: 9px; letter-spacing: 0; }
+  .app-card .stores:has(> :nth-child(3)) strong { font-size: 13px; }
+}
+@container (max-width: 300px) {
+  .app-card .stores:has(> :nth-child(2):last-child) { flex-wrap: nowrap; gap: 8px; }
+  .app-card .stores:has(> :nth-child(2):last-child) > * { flex: 1 1 auto; gap: 6px; padding-inline: 6px; white-space: nowrap; }
+  .app-card .stores:has(> :nth-child(2):last-child) svg { width: 18px; height: 18px; }
+  .app-card .stores:has(> :nth-child(2):last-child) :is(small, .tv-works > span) { font-size: 9px; }
+  .app-card .stores:has(> :nth-child(2):last-child) strong { font-size: 13.5px; }
+}
+@container (max-width: 270px) {
+  .app-card .stores:has(> :nth-child(3)) > * { flex: 1 1 auto; padding-inline: 0; }
+  .app-card .stores:has(> :nth-child(3)) small { font-size: 8.5px; }
+  .app-card .stores:has(> :nth-child(3)) strong { font-size: 12px; }
 }
 
 /* --------------------------------------------------------------------------

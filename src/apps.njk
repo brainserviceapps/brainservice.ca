@@ -36,11 +36,11 @@ permalink: /apps.html
         <div>
           <h3>{{ app.name }}</h3>
           <p class="desc">{{ app.description }}</p>
-          <div class="stores">{{ icon.storeButtons(app) }}
-            {%- for t in app.tv or [] %}
-            <span class="tv-works">{{ icon.tv() }}<span>Works on<strong>{{ "Google TV" if t == "google" else "Apple TV" }}</strong></span></span>
-            {%- endfor %}
-          </div>
+        </div>
+        <div class="stores">{{ icon.storeButtons(app) }}
+          {%- for t in app.tv or [] %}
+          <span class="tv-works">{{ icon.tv() }}<span>Works on<strong>{{ "Google TV" if t == "google" else "Apple TV" }}</strong></span></span>
+          {%- endfor %}
         </div>
         {%- set shots = appShots[app.slug] %}
         {%- if shots and shots.length %}
