@@ -1,13 +1,13 @@
 {
   "source": "App Store",
   "urls": [
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0d/ff/0a/0dff0acc-7a59-b49b-b11e-beb70477cbb1/screen1_apple.png/1290x0w.png",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/c3/0e/70c30e2c-59ff-e66e-bc0c-e713d68523fc/screen2_apple.png/1290x0w.png",
-    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/07/1b/02/071b027a-8444-13cf-e4ef-65ef50ed4aa1/screen4_apple.png/1290x0w.png"
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c3/96/2c/c3962c9c-6941-16ce-5912-997c89bc2a20/01-good-deal.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/93/e1/8d93e124-8ae3-1eec-1481-97ece16c5da2/02-scan.png/1290x0w.png",
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/57/ed/01/57ed01a5-e5f8-34ac-c5d0-f775ecf3e782/03-stop-overpaying.png/1290x0w.png"
   ],
   "files": {
-    "1.jpg": "46c9ede01fdfe46f9e29788b0c411576b5b232ca39c57fda3c32f67264538029",
-    "2.jpg": "1c4eebb04f284f124e5d9ce5c3aef35580b3aefb18b518181103d81421caa09b",
-    "3.jpg": "45fda403819ae739385ac87e5ae32da6100f0ecdeaefd1af1784444ca51b78d7"
+    "1.jpg": "15f69048b8eb22871b1aa6168e9b1b898bcf1e63b4d85a03247b7ee26f80a63f",
+    "2.jpg": "fd1dc597ed21aeb7e981778ecdd37259dbd215974fc68c1e6e70443e9820e0aa",
+    "3.jpg": "93098b8c37d07335f9042e2f1f7363cc33de00b1660ec0e8b6c269fe633e4e61"
   }
 }
